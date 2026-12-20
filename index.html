@@ -12,7 +12,26 @@ dialog{border:0;border-radius:17px;padding:34px;width:min(92%,510px);max-height:
 @media(max-width:760px){.booking{grid-template-columns:1fr}}
 </style>
 <div class="wrap" id="top"><header><a class="brand" href="#top">ATZ<span>STUDIO</span></a><nav><a href="#work">Работы</a><a href="#services">Услуги и цены</a><a href="#reviews">Отзывы</a></nav><button class="btn" onclick="order()">Обсудить проект</button></header>
-<main><section class="hero"><article><div class="eyebrow"><span class="spark">✳</span> Дизайн-студия · Уральск</div><h1>Сайты<br>и логотипы<em>.</em></h1><p>Помогаем малому бизнесу показать свои услуги и получать заявки с телефона.</p><div class="actions"><button class="btn" onclick="order()">Оставить заявку</button><a class="link" href="#work">Смотреть работы</a></div></article><canvas class="art" width="1200" height="1200" aria-hidden="true"></canvas></section>
+<main><section class="hero"><article><div class="eyebrow"><span class="spark">✳</span> Дизайн-студия · Уральск</div><h1>Сайты<br>и логотипы<em>.</em></h1><script>(()=>{
+const title=document.querySelector('.hero h1');
+if(!title||!title.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const original=[...title.childNodes],frag=document.createDocumentFragment(),letters=[];
+for(const node of original){
+ if(node.nodeName==='BR'){frag.append(node.cloneNode());continue}
+ for(const c of node.textContent){
+ if(c===' '){frag.append(' ');continue}
+ const el=document.createElement(node.nodeName==='EM'?'em':'span');
+ el.style.display='inline-block';el.textContent=c;letters.push(el);frag.append(el)
+ }}
+title.replaceChildren(frag);
+try{
+const animations=letters.map((el,i)=>{
+ const x=[-18,9,-6,14,-8][i%5],y=[52,32,60,43][i%4],angle=[-9,5,-4,7][i%4];
+ return el.animate([{opacity:0,transform:'translate('+x+'%,'+y+'%) rotate('+angle+'deg)'},{opacity:1,transform:'translate(0,-2%) rotate(0deg)',offset:.76},{opacity:1,transform:'none'}],{duration:650,delay:60+i*38+(i>=5?70:0),easing:'cubic-bezier(.22,.75,.25,1)',fill:'backwards'})
+});
+Promise.allSettled(animations.map(a=>a.finished)).then(()=>title.replaceChildren(...original))
+}catch{title.replaceChildren(...original)}
+})();</script><p>Помогаем малому бизнесу показать свои услуги и получать заявки с телефона.</p><div class="actions"><button class="btn" onclick="order()">Оставить заявку</button><a class="link" href="#work">Смотреть работы</a></div></article><canvas class="art" width="1200" height="1200" aria-hidden="true"></canvas></section>
 <section class="block" id="work"><h2>Избранные работы</h2><div class="grid">
 <a class="card booking" href="https://barberatz.netlify.app/" target="_blank" rel="noopener">
 <div><small>ATZ STUDIO  /  ДЕМО</small><h3>Онлайн-запись в барбершоп</h3><p>Клиент выбирает услугу, мастера и свободное время с телефона. Владелец управляет расписанием в своей панели и реже отвлекается на звонки.</p><span class="link">Открыть демо ↗</span></div>
